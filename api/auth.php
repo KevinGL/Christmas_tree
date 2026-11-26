@@ -32,6 +32,7 @@ if($_SERVER["REQUEST_METHOD"] !== "POST")
     die();
 }
 
+//Réception numéro de tél
 if(!isset($_SESSION["auth_code"]))
 {
     $phone = trim($_POST["phone"]);
@@ -64,10 +65,11 @@ if(!isset($_SESSION["auth_code"]))
     $_SESSION["auth_code"] = ["code" => $code, "nbTry" => 0, "ts" => $now->getTimestamp()];
     $_SESSION["phoneNumber"] = $phone;
 
-    header("location: ../login.php");
+    header("location: ../otp.php");
     die();
 }
 
+//Réception code OTP
 else
 {
     if(!isset($_POST["code"]) || $_POST["code"] === "")
@@ -80,7 +82,7 @@ else
     $now = new DateTime();
 
     //Code expiré
-    if($now->getTimestamp() - $_SESSION["auth_code"]["ts"] > 1800)
+    if($now->getTimestamp() - $_SESSION["auth_code"]["ts"] > 10 * 60)
     {
         unset($_SESSION["auth_code"]);
         unset($_SESSION["phoneNumber"]);

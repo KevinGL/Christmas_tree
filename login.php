@@ -9,6 +9,12 @@ if(isset($_SESSION["auth"]))
     die();
 }
 
+if(isset($_SESSION["auth_code"]))
+{
+    header("location: otp.php");
+    die();
+}
+
 ?>
 
 <!doctype html>
@@ -55,77 +61,33 @@ if(isset($_SESSION["auth"]))
                 <?php unset($_SESSION["flash"]) ?>
             <?php endif ?>
 
-            <?php if(!isset($_SESSION["auth_code"])) : ?>
+            <form method="post" action="api/auth.php" class="space-y-5">
+                <div class="space-y-2">
+                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                        Numéro de téléphone
+                    </label>
 
-                <form method="post" action="api/auth.php" class="space-y-5">
-                    <div class="space-y-2">
-                        <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-                            Numéro de téléphone
-                        </label>
-
-                        <div class="relative">
-                            <input
-                                type="phone"
-                                name="phone"
-                                required
-                                placeholder="06 12 34 56 78"
-                                class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all shadow-inner"
-                            />
-                            <span class="absolute right-3 top-3.5 text-slate-500">📱</span>
-                        </div>
-                    </div>
-
-                    <button
-                        type="submit"
-                        class="w-full py-3.5 px-4 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-300 active:scale-[0.99] transition-all shadow-lg shadow-amber-500/20 cursor-pointer flex items-center justify-center gap-2"
-                    >
-                        <span>Recevoir mon code SMS</span>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                    </button>
-                </form>
-
-            <?php else: ?>
-
-                <form method="post" action="api/auth.php" class="space-y-5">
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center">
-                            <label for="code" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-                                Code de vérification
-                            </label>
-                            <span class="text-xs text-amber-400 font-medium">Envoyé par SMS</span>
-                        </div>
-                        <p class="text-xs text-slate-400">
-                            Code envoyé au <strong class="text-slate-200"><?= htmlspecialchars($_SESSION["phoneNumber"] ?? '') ?></strong>
-                        </p>
-
+                    <div class="relative">
                         <input
-                            type="number"
-                            name="code"
+                            type="phone"
+                            name="phone"
                             required
-                            placeholder="123456"
-                            maxlength="6"
-                            class="w-full px-4 py-3 text-center text-2xl font-mono tracking-widest rounded-xl bg-slate-800/80 border border-slate-700 text-amber-300 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all shadow-inner"
+                            placeholder="06 12 34 56 78"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all shadow-inner"
                         />
+                        <span class="absolute right-3 top-3.5 text-slate-500">📱</span>
                     </div>
+                </div>
 
-                    <button
-                        type="submit"
-                        class="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-500 hover:to-emerald-600 active:scale-[0.99] transition-all shadow-lg shadow-red-900/40 cursor-pointer"
-                    >
-                        Valider
-                    </button>
-                    
-                    <div class="text-center pt-2">
-                        <a
-                            href="api/resend.php"
-                            class="text-xs text-slate-400 hover:text-amber-300 underline underline-offset-4 transition-colors"
-                        >
-                            Vous n'avez pas reçu le code ? Renvoyer
-                        </a>
-                    </div>
-                </form>
+                <button
+                    type="submit"
+                    class="w-full py-3.5 px-4 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-300 active:scale-[0.99] transition-all shadow-lg shadow-amber-500/20 cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <span>Recevoir mon code SMS</span>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                </button>
+            </form>
 
-            <?php endif ?>
             <div class="pt-4 border-t border-slate-800/60 text-center text-xs text-slate-500">
                 🎄 Noël <?= date('Y') ?> • Cercle Familial Privé
             </div>
