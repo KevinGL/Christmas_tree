@@ -1,8 +1,10 @@
 <?php
 
+require_once __DIR__ . "/session/is_auth.php";
+
 session_start();
 
-if(!isset($_SESSION["auth"]))
+if(!isAuthenticated())
 {
     header("location: login.php");
     die();

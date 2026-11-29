@@ -1,8 +1,10 @@
 <?php
 
+require_once __DIR__ . "/session/destroy_session_auth.php";
+
 session_start();
 
-unset($_SESSION["auth"]);
+destroySessionAuth();
 
 if(isset($_SESSION["auth_code"]))
 {

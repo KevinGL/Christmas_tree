@@ -3,8 +3,9 @@
 session_start();
 
 require_once __DIR__ . "/db/pdo.php";
+require_once __DIR__ . "/session/is_auth.php";
 
-if(!isset($_SESSION["auth"]))
+if(!isAuthenticated())
 {
     header("location: login.php");
     die();
@@ -20,9 +21,9 @@ $pdo = getPDO();
 
 $stmt = $pdo->prepare("SELECT * FROM wish_lists WHERE id = :id AND user_id = :user_id");
 $stmt->execute([
-        "id" => $_GET["id"],
-        "user_id" => $_SESSION["auth"]
-    ]);
+    "id" => $_GET["id"],
+    "user_id" => $_SESSION["auth"]
+]);
 
 $wish = $stmt->fetch();
 

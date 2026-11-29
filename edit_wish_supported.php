@@ -3,8 +3,9 @@
 session_start();
 
 require_once __DIR__ . "/db/pdo.php";
+require_once __DIR__ . "/session/is_auth.php";
 
-if(!isset($_SESSION["auth"]))
+if(!isAuthenticated())
 {
     header("location: login.php");
     die();

@@ -1,9 +1,11 @@
 <?php
 
 require_once "session/reinit_session.php";
-reinitSession();
+require_once __DIR__ . "/session/is_auth.php";
 
-if(isset($_SESSION["auth"]))
+session_start();
+
+if(isAuthenticated())
 {
     header("location: home.php");
     die();

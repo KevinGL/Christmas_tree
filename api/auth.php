@@ -24,6 +24,7 @@ if(isset($_SESSION["forbidden"]))
 require_once "../db/pdo.php";
 require_once "../utils/twilio.php";
 require_once "../utils/random.php";
+require_once __DIR__ . "/../session/create_session_auth.php";
 
 if($_SERVER["REQUEST_METHOD"] !== "POST")
 {
@@ -104,6 +105,8 @@ else
 
         unset($_SESSION["auth_code"]);
         unset($_SESSION["phoneNumber"]);
+
+        createSessionAuth($user["id"]);
 
         $_SESSION["auth"] = $user["id"];
         $_SESSION["flash"] = ["status" => "success", "message" => "Bienvenue " . $user["username"] . " !"];
