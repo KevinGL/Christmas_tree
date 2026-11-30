@@ -28,8 +28,8 @@ require_once __DIR__ . "/../session/create_session_auth.php";
 
 if($_SERVER["REQUEST_METHOD"] !== "POST")
 {
-    $_SESSION["flash"] = ["status" => "error", "message" => "Bad request"];
-    header("location: index.php");
+    //$_SESSION["flash"] = ["status" => "error", "message" => "Bad request"];
+    header("location: /login.php");
     die();
 }
 

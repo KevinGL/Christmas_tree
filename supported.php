@@ -4,7 +4,7 @@ session_start();
 
 require_once __DIR__ . "/utils/supported.php";
 
-if(!isset($_SESSION["auth"]))
+if(!isAuthenticated())
 {
     header("location: login.php");
     die();
